@@ -1,0 +1,77 @@
+/* Global, framework-free CSS: grain texture, vinyl spin, sleeve placeholder. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+/* subtle film grain over the matte background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#root { position: relative; z-index: 1; }
+a { color: inherit; }
+::selection { background: #F5141E; color: #fff; }
+
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.wx-rise { animation: wx-rise 0.45s ease both; }
+
+/* --- vinyl disc (pure CSS) --- */
+.wx-vinyl {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, transparent 0 31%, rgba(255,255,255,0.05) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle at center, #0b0b0d 0 1.6px, #17171b 1.6px 3px),
+    #0b0b0d;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 0 0 2px #050506;
+  position: relative;
+  isolation: isolate; /* keep the label's z-index inside the disc */
+}
+.wx-vinyl::after { /* light sheen */
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 12%, rgba(255,255,255,0.09) 16%, transparent 22% 62%, rgba(255,255,255,0.06) 66%, transparent 72%);
+}
+.wx-vinyl.spin { animation: wx-spin 3.6s linear infinite; }
+.wx-vinyl.paused { animation-play-state: paused; }
+.wx-label {
+  position: absolute; inset: 33%; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; overflow: hidden;
+  z-index: 1;
+}
+.wx-label::after { /* spindle hole */
+  content: ''; position: absolute; width: 9%; height: 9%; border-radius: 50%;
+  background: #0E0E10; top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+
+/* --- sleeve placeholder --- */
+.wx-sleeve {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.05), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 7px),
+    #1d1d22;
+  border: 1px solid #2A2A31;
+}
+.wx-sleeve .wx-sleeve-disc {
+  position: absolute; width: 86%; aspect-ratio: 1; right: -43%; top: 7%;
+}
+.wx-sleeve .wx-sleeve-text {
+  position: absolute; left: 7%; bottom: 7%; right: 22%; z-index: 2;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2A2A31; border-radius: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
